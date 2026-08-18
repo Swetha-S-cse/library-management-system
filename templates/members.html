@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Members{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div class="eyebrow">03 — Membership</div>
+  <h1>Members</h1>
+  <p class="lede">Manage the borrower roll and keep contact details current.</p>
+</header>
+
+<section class="toolbar">
+  <form class="filter-form" method="get" action="{{ url_for('members_list') }}">
+    <input type="text" name="q" placeholder="Search name, email, or phone" value="{{ query }}">
+    <button type="submit" class="btn btn-ghost">Search</button>
+    {% if query %}
+      <a class="btn btn-ghost" href="{{ url_for('members_list') }}">Clear</a>
+    {% endif %}
+  </form>
+  <a class="btn btn-primary" href="{{ url_for('member_new') }}">+ Add member</a>
+</section>
+
+<section class="panel">
+  {% if members %}
+  <table class="ledger">
+    <thead>
+      <tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for m in members %}
+      <tr>
+        <td class="title-cell">{{ m.name }}</td>
+        <td>{{ m.email }}</td>
+        <td>{{ m.phone }}</td>
+        <td class="mono">{{ m.membership_date[:10] }}</td>
+        <td>
+          {% if m.status == 'Active' %}
+            <span class="tag tag-ok">Active</span>
+          {% else %}
+            <span class="tag tag-muted">Inactive</span>
+          {% endif %}
+        </td>
+        <td class="row-actions">
+          <a class="link" href="{{ url_for('member_edit', member_id=m.id) }}">Edit</a>
+          <form method="post" action="{{ url_for('member_delete', member_id=m.id) }}" onsubmit="return confirm('Delete \'{{ m.name }}\'? This cannot be undone.');">
+            <button type="submit" class="link link-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty-note">No members match this search. Try a different term, or <a href="{{ url_for('member_new') }}">add a new member</a>.</p>
+  {% endif %}
+</section>
+{% endblock %}

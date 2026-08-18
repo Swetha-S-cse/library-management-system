@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Not found{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div class="eyebrow">Error</div>
+  <h1>Page not found</h1>
+  <p class="lede">There's no card in the catalog for that address. Head back to the <a href="{{ url_for('dashboard') }}">dashboard</a>.</p>
+</header>
+{% endblock %}

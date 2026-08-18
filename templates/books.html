@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Books{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div class="eyebrow">02 — Catalog</div>
+  <h1>Books</h1>
+  <p class="lede">Add new titles, keep copy counts accurate, and retire titles that are no longer stocked.</p>
+</header>
+
+<section class="toolbar">
+  <form class="filter-form" method="get" action="{{ url_for('books_list') }}">
+    <input type="text" name="q" placeholder="Search title, author, or ISBN" value="{{ query }}">
+    <select name="category">
+      <option value="">All categories</option>
+      {% for c in categories %}
+      <option value="{{ c }}" {{ 'selected' if c == selected_category }}>{{ c }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-ghost">Filter</button>
+    {% if query or selected_category %}
+      <a class="btn btn-ghost" href="{{ url_for('books_list') }}">Clear</a>
+    {% endif %}
+  </form>
+  <a class="btn btn-primary" href="{{ url_for('book_new') }}">+ Add book</a>
+</section>
+
+<section class="panel">
+  {% if books %}
+  <table class="ledger">
+    <thead>
+      <tr>
+        <th>Title</th><th>Author</th><th>ISBN</th><th>Category</th>
+        <th>Available</th><th>Total</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for b in books %}
+      <tr>
+        <td class="title-cell">{{ b.title }}</td>
+        <td>{{ b.author }}</td>
+        <td class="mono">{{ b.isbn }}</td>
+        <td>{{ b.category }}</td>
+        <td>
+          {% if b.available_copies == 0 %}
+            <span class="tag tag-danger">0 left</span>
+          {% else %}
+            <span class="tag tag-ok">{{ b.available_copies }} left</span>
+          {% endif %}
+        </td>
+        <td class="mono">{{ b.total_copies }}</td>
+        <td class="row-actions">
+          <a class="link" href="{{ url_for('book_edit', book_id=b.id) }}">Edit</a>
+          <form method="post" action="{{ url_for('book_delete', book_id=b.id) }}" onsubmit="return confirm('Delete \'{{ b.title }}\'? This cannot be undone.');">
+            <button type="submit" class="link link-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty-note">No books match this search. Try a different term, or <a href="{{ url_for('book_new') }}">add a new book</a>.</p>
+  {% endif %}
+</section>
+{% endblock %}

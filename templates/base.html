@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Library{% endblock %} · Shelfwise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="shell">
+  <aside class="shelf-nav">
+    <div class="brand">
+      <span class="brand-mark">Sh</span>
+      <div>
+        <div class="brand-name">Shelfwise</div>
+        <div class="brand-sub">Library Desk</div>
+      </div>
+    </div>
+    <nav>
+      <a class="spine spine-1 {{ 'active' if request.endpoint == 'dashboard' }}" href="{{ url_for('dashboard') }}">
+        <span class="spine-label">Dashboard</span>
+      </a>
+      <a class="spine spine-2 {{ 'active' if request.endpoint in ['books_list','book_new','book_edit'] }}" href="{{ url_for('books_list') }}">
+        <span class="spine-label">Books</span>
+      </a>
+      <a class="spine spine-3 {{ 'active' if request.endpoint in ['members_list','member_new','member_edit'] }}" href="{{ url_for('members_list') }}">
+        <span class="spine-label">Members</span>
+      </a>
+      <a class="spine spine-4 {{ 'active' if request.endpoint in ['issues_list','issue_new'] }}" href="{{ url_for('issues_list') }}">
+        <span class="spine-label">Issue / Return</span>
+      </a>
+      <a class="spine spine-5 {{ 'active' if request.endpoint == 'search' }}" href="{{ url_for('search') }}">
+        <span class="spine-label">Search</span>
+      </a>
+    </nav>
+    <div class="nav-footer">Internship Project — Library Management System</div>
+  </aside>
+
+  <main class="content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-stack">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>

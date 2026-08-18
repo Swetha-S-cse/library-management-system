@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Issue / Return{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div class="eyebrow">04 — Circulation</div>
+  <h1>Issue &amp; return</h1>
+  <p class="lede">Track what's currently checked out, what's overdue, and what's come back.</p>
+</header>
+
+<section class="toolbar">
+  <form class="filter-form" method="get" action="{{ url_for('issues_list') }}">
+    <input type="text" name="q" placeholder="Search by book or member" value="{{ query }}">
+    <select name="status">
+      <option value="">All statuses</option>
+      <option value="Issued" {{ 'selected' if status == 'Issued' }}>Issued</option>
+      <option value="Overdue" {{ 'selected' if status == 'Overdue' }}>Overdue</option>
+      <option value="Returned" {{ 'selected' if status == 'Returned' }}>Returned</option>
+    </select>
+    <button type="submit" class="btn btn-ghost">Filter</button>
+    {% if query or status %}
+      <a class="btn btn-ghost" href="{{ url_for('issues_list') }}">Clear</a>
+    {% endif %}
+  </form>
+  <a class="btn btn-primary" href="{{ url_for('issue_new') }}">+ Issue a book</a>
+</section>
+
+<section class="panel">
+  {% if issues %}
+  <table class="ledger">
+    <thead>
+      <tr><th>Book</th><th>Member</th><th>Issued</th><th>Due</th><th>Returned</th><th>Fine</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+      {% for i in issues %}
+      <tr>
+        <td class="title-cell">{{ i.book_title }}</td>
+        <td>{{ i.member_name }}</td>
+        <td class="mono">{{ i.issue_date }}</td>
+        <td class="mono">{{ i.due_date }}</td>
+        <td class="mono">{{ i.return_date or '—' }}</td>
+        <td class="mono">{{ '₹%.2f'|format(i.fine) if i.fine else '—' }}</td>
+        <td>
+          {% if i.status == 'Returned' %}
+            <span class="tag tag-ok">Returned</span>
+          {% elif i.is_overdue %}
+            <span class="tag tag-danger">Overdue</span>
+          {% else %}
+            <span class="tag tag-info">Issued</span>
+          {% endif %}
+        </td>
+        <td class="row-actions">
+          {% if i.status == 'Issued' %}
+          <form method="post" action="{{ url_for('issue_return', issue_id=i.id) }}">
+            <button type="submit" class="link">Mark returned</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty-note">No issue records match this view yet.</p>
+  {% endif %}
+</section>
+{% endblock %}

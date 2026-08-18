@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div class="eyebrow">01 — Overview</div>
+  <h1>This week at the desk</h1>
+  <p class="lede">A snapshot of the catalog, the membership roll, and what's currently out.</p>
+</header>
+
+<section class="card-row">
+  <div class="index-card accent-a">
+    <div class="index-card-tab">Titles</div>
+    <div class="index-card-value">{{ stats.total_titles }}</div>
+    <div class="index-card-note">{{ stats.total_books }} total copies on the shelf</div>
+  </div>
+  <div class="index-card accent-b">
+    <div class="index-card-tab">Available</div>
+    <div class="index-card-value">{{ stats.available_books }}</div>
+    <div class="index-card-note">copies ready to issue right now</div>
+  </div>
+  <div class="index-card accent-c">
+    <div class="index-card-tab">Members</div>
+    <div class="index-card-value">{{ stats.total_members }}</div>
+    <div class="index-card-note">registered borrowers</div>
+  </div>
+  <div class="index-card accent-d">
+    <div class="index-card-tab">Issued</div>
+    <div class="index-card-value">{{ stats.issued_now }}</div>
+    <div class="index-card-note">{{ stats.overdue }} overdue</div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <h2>Latest activity</h2>
+    <a class="link" href="{{ url_for('issues_list') }}">View all issue records →</a>
+  </div>
+  {% if recent_issues %}
+  <table class="ledger">
+    <thead>
+      <tr><th>Book</th><th>Member</th><th>Issued</th><th>Due</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      {% for i in recent_issues %}
+      <tr>
+        <td>{{ i.book_title }}</td>
+        <td>{{ i.member_name }}</td>
+        <td class="mono">{{ i.issue_date }}</td>
+        <td class="mono">{{ i.due_date }}</td>
+        <td>
+          {% if i.status == 'Returned' %}
+            <span class="tag tag-ok">Returned</span>
+          {% elif i.is_overdue %}
+            <span class="tag tag-danger">Overdue</span>
+          {% else %}
+            <span class="tag tag-info">Issued</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty-note">Nothing has been issued yet. Head to <a href="{{ url_for('issue_new') }}">Issue / Return</a> to get started.</p>
+  {% endif %}
+</section>
+{% endblock %}

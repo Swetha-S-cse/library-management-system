@@ -1,0 +1,434 @@
+/* ---------------------------------------------------------------
+   Shelfwise — Library Management System
+   Design tokens
+   Colors:  ink #1B263B, parchment #FAF6EF, card #FFFFFF,
+            amber #C08A2E, teal #2F6B5E, danger #B3421E, slate #5B6B82
+   Type:    Fraunces (display) / Inter (body/UI) / IBM Plex Mono (data)
+   Motif:   left-hand nav styled as book spines on a shelf;
+            stat cards styled as library index cards with a tab.
+------------------------------------------------------------------ */
+
+:root {
+  --ink: #1B263B;
+  --ink-soft: #2A3B57;
+  --parchment: #FAF6EF;
+  --card: #FFFFFF;
+  --amber: #C08A2E;
+  --teal: #2F6B5E;
+  --danger: #B3421E;
+  --slate: #5B6B82;
+  --line: #E4DDD0;
+  --line-soft: #EDE7D9;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+a { color: inherit; }
+
+.mono { font-family: 'IBM Plex Mono', monospace; font-size: 0.92em; }
+
+/* Layout shell -------------------------------------------------- */
+
+.shell {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  min-height: 100vh;
+}
+
+.shelf-nav {
+  background: var(--ink);
+  color: #EDE7D9;
+  padding: 28px 0 20px;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 24px 24px;
+  border-bottom: 1px solid rgba(237,231,217,0.14);
+  margin-bottom: 8px;
+}
+
+.brand-mark {
+  font-family: 'Fraunces', serif;
+  font-weight: 700;
+  font-size: 20px;
+  background: var(--amber);
+  color: var(--ink);
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-name {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9FADC4;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+}
+
+/* Each nav item reads as a book spine: colored left edge, offset like
+   books leaning on a shelf, title set vertically-flavored by tracking. */
+.spine {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #D8D1C0;
+  padding: 12px 14px;
+  border-left: 5px solid transparent;
+  border-radius: 4px;
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.spine:hover { background: rgba(237,231,217,0.06); transform: translateX(2px); }
+
+.spine-1 { border-left-color: #7C93B5; }
+.spine-2 { border-left-color: var(--amber); }
+.spine-3 { border-left-color: var(--teal); }
+.spine-4 { border-left-color: #B3421E; }
+.spine-5 { border-left-color: #9B7EC4; }
+
+.spine.active {
+  background: rgba(237,231,217,0.1);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.nav-footer {
+  margin-top: auto;
+  padding: 16px 24px 0;
+  font-size: 11px;
+  color: #6E7C93;
+  border-top: 1px solid rgba(237,231,217,0.1);
+}
+
+.content {
+  padding: 40px 48px 64px;
+  max-width: 1180px;
+}
+
+/* Page head ------------------------------------------------------ */
+
+.page-head { margin-bottom: 28px; }
+
+.eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 8px;
+}
+
+.page-head h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 32px;
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+.lede {
+  color: var(--slate);
+  margin: 0;
+  max-width: 640px;
+}
+
+/* Index cards (dashboard stats) ---------------------------------- */
+
+.card-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.index-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 18px 18px;
+  position: relative;
+  overflow: hidden;
+}
+
+.index-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+}
+
+.accent-a::before { background: #7C93B5; }
+.accent-b::before { background: var(--teal); }
+.accent-c::before { background: var(--amber); }
+.accent-d::before { background: var(--danger); }
+
+.index-card-tab {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--slate);
+  margin-bottom: 10px;
+}
+
+.index-card-value {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: 34px;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.index-card-note {
+  margin-top: 8px;
+  font-size: 12.5px;
+  color: var(--slate);
+}
+
+/* Panels / tables -------------------------------------------------- */
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+
+.panel-head h2 {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  margin: 0;
+}
+
+.ledger {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.ledger th {
+  text-align: left;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--slate);
+  border-bottom: 1px solid var(--line);
+  padding: 0 10px 10px;
+}
+
+.ledger td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: middle;
+}
+
+.ledger tbody tr:hover { background: #FBF8F1; }
+
+.title-cell { font-weight: 600; }
+
+.row-actions { display: flex; gap: 12px; white-space: nowrap; }
+.row-actions form { margin: 0; display: inline; }
+
+/* Tags ------------------------------------------------------------- */
+
+.tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 100px;
+  letter-spacing: 0.02em;
+}
+
+.tag-ok { background: #E4EFE9; color: var(--teal); }
+.tag-danger { background: #F5E4DD; color: var(--danger); }
+.tag-info { background: #E7ECF4; color: #37517E; }
+.tag-muted { background: #EFEBE1; color: var(--slate); }
+
+/* Toolbar / forms ---------------------------------------------------- */
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.filter-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-form-wide input { min-width: 360px; }
+
+.filter-form input,
+.filter-form select {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13.5px;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.btn-primary { background: var(--ink); color: #FAF6EF; }
+.btn-primary:hover { background: var(--ink-soft); }
+
+.btn-ghost { background: var(--card); color: var(--ink); border-color: var(--line); }
+.btn-ghost:hover { background: #F3EEE2; }
+
+.form-panel { max-width: 720px; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 20px;
+}
+
+.form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--slate);
+}
+
+.form-grid .span-2 { grid-column: span 2; }
+
+.form-grid input,
+.form-grid select {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--parchment);
+  color: var(--ink);
+}
+
+.form-grid input:focus,
+.form-grid select:focus,
+.filter-form input:focus,
+.filter-form select:focus {
+  outline: 2px solid var(--amber);
+  outline-offset: 1px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+/* Links -------------------------------------------------------------- */
+
+.link {
+  color: var(--teal);
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+}
+.link:hover { text-decoration: underline; }
+.link-danger { color: var(--danger); }
+
+/* Flash messages ------------------------------------------------------ */
+
+.flash-stack { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+
+.flash {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+.flash-success { background: #E4EFE9; color: var(--teal); border-color: #C7DED2; }
+.flash-error { background: #F5E4DD; color: var(--danger); border-color: #E7C6B6; }
+.flash-warning { background: #FBF1DE; color: #8A5B12; border-color: #EFDBAE; }
+
+.empty-note { color: var(--slate); padding: 8px 2px; }
+
+/* Responsive ------------------------------------------------------------ */
+
+@media (max-width: 880px) {
+  .shell { grid-template-columns: 1fr; }
+  .shelf-nav { position: relative; height: auto; }
+  .content { padding: 24px; }
+  .card-row { grid-template-columns: 1fr 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid .span-2 { grid-column: span 1; }
+  .filter-form-wide input { min-width: 0; width: 100%; }
+}

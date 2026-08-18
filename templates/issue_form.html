@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Issue a book{% endblock %}
+{% block content %}
+<header class="page-head">
+  <div class="eyebrow">04 — Circulation</div>
+  <h1>Issue a book</h1>
+  <p class="lede">Loan period is 14 days. A member can hold up to 3 books at a time.</p>
+</header>
+
+<section class="panel form-panel">
+  <form method="post">
+    <div class="form-grid">
+      <label class="span-2">
+        Book
+        <select name="book_id" required>
+          <option value="">Select an available book…</option>
+          {% for b in books %}
+          <option value="{{ b.id }}">{{ b.title }} — {{ b.author }} ({{ b.available_copies }} available)</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="span-2">
+        Member
+        <select name="member_id" required>
+          <option value="">Select an active member…</option>
+          {% for m in members %}
+          <option value="{{ m.id }}">{{ m.name }} — {{ m.email }}</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Issue book</button>
+      <a class="btn btn-ghost" href="{{ url_for('issues_list') }}">Cancel</a>
+    </div>
+  </form>
+  {% if not books %}
+  <p class="empty-note">No copies are currently available to issue.</p>
+  {% endif %}
+  {% if not members %}
+  <p class="empty-note">No active members on file. <a href="{{ url_for('member_new') }}">Add one</a> first.</p>
+  {% endif %}
+</section>
+{% endblock %}
